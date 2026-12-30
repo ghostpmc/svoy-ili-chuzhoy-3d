@@ -5,7 +5,7 @@
    ===================================================================== */
 const netT=s=>Math.floor(Math.max(0,s)/60)+':'+String(Math.floor(Math.max(0,s)%60)).padStart(2,'0'),netLeft=d=>d.brk>0?'перерыв '+netT(Math.ceil(d.brk)):d.rl?netT(Math.ceil(Math.min(d.rl*d.rn,d.o.len)-d.nt)):netT(Math.ceil(d.o.len-(d.nt||0)));
 const netDefs=()=>NET.boss?!!NET.set.def:!NET.set.def;                    // защищаюсь ли я
-const netCode=c=>c.slice(0,4)+' '+c.slice(4),netLink=c=>location.href.split('#')[0]+'#room='+c;
+const netCode=c=>c.slice(0,4)+' '+c.slice(4),netLink=c=>(/^(127\.|localhost)/.test(location.hostname)?'https://ghostpmc.github.io/svoy-ili-chuzhoy-3d/':location.href.split('#')[0])+'#room='+c;
 
 /* ---------- комната ---------- */
 function netSetH(dis){const s=NET.set,seg=(k,n,L)=>`<div class="seg2 lv"><span>${n}</span>${L.map(([v,t])=>`<button data-a="netset" data-k="${k}" data-v="${v}" aria-pressed="${s[k]===v}" ${dis?'disabled':''}>${t}</button>`).join('')}</div>`,me=NET.boss||!dis;
